@@ -19,6 +19,13 @@ app.get("/matches", async (req, res) => {
 
     console.log("STATUS:", response.status);
 console.log("REMAINING:", response.headers.get("X-Requests-Available-Minute"));
+    if (!response.ok) {
+  console.error("ERRORE API SERIE A:", response.status);
+  return res.status(502).json({
+    error: "Errore API Football-Data",
+    status: response.status
+  });
+}
 
 const data = await response.json();
 res.json(data);
