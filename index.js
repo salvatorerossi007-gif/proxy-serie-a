@@ -23,9 +23,10 @@ console.log("REMAINING:", response.headers.get("X-Requests-Available-Minute"));
 const data = await response.json();
 res.json(data);
 
-  } catch (error) {
-    res.status(500).json({ error: "Errore nel proxy" });
-  }
+ } catch (error) {
+  console.error("ERRORE SERIE A:", error);
+  res.status(500).json({ error: "Errore nel proxy" });
+}
 });
 
 // ⭐ MONDIALI
