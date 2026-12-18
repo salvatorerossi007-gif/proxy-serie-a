@@ -13,9 +13,21 @@ app.use((req, res, next) => {
 // ⭐ SERIE A
 app.get("/matches", async (req, res) => {
   try {
-    const response = await fetch("https://api.football-data.org/v4/competitions/SA/matches", {
-      headers: { "X-Auth-Token": process.env.API_KEY }
-    });
+    const controller = new AbortController();
+
+const timer = setTimeout(() => controller.abort(), 15000);
+
+let response;
+
+try {
+  response = await fetch("https://api.football-data.org/v4/competitions/SA/matches", {
+    headers: { "X-Auth-Token": process.env.API_KEY },
+    signal: controller.signal
+  });
+} finally {
+  clearTimeout(timer);
+}
+
 
     console.log("STATUS:", response.status);
 console.log("REMAINING:", response.headers.get("X-Requests-Available-Minute"));
